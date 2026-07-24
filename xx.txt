@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoveOS v2.0</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Consolas,monospace;
+}
+
+body{
+background:#000;
+color:#00ff7f;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+.container{
+width:90%;
+max-width:700px;
+padding:30px;
+border:2px solid #00ff7f;
+box-shadow:0 0 25px #00ff7f;
+border-radius:15px;
+text-align:center;
+background:rgba(0,0,0,.85);
+animation:fade .8s;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+p{
+margin:15px 0;
+font-size:20px;
+}
+
+button{
+padding:15px 35px;
+margin:15px;
+font-size:18px;
+background:#00ff7f;
+border:none;
+border-radius:8px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:white;
+}
+
+.progress{
+height:25px;
+background:#111;
+border-radius:20px;
+overflow:hidden;
+margin-top:20px;
+display:none;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:#00ff7f;
+transition:width .3s;
+}
+
+.hidden{
+display:none;
+}
+
+#matrix{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+</style>
+
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+<div id="page1">
+<h1>💻 LoveOS v2.0</h1>
+<p>Initializing System...</p>
+<p>Welcome User ❤️</p>
+
+<button onclick="page2()">START</button>
+</div>
+
+<div id="page2" class="hidden">
+
+<h1>🤖 Security Check</h1>
+
+<p>Are you a Robot?</p>
+
+<button onclick="wrong()">YES</button>
+
+<button onclick="page3()">NO</button>
+
+</div>
+
+<div id="page3" class="hidden">
+
+<h1>Compatibility Scan</h1>
+
+<p id="status">Scanning...</p>
+
+<div class="progress" id="progress">
+
+<div class="bar" id="bar"></div>
+
+</div>
+
+</div>
+
+<div id="page4" class="hidden">
+
+<h1>⚠️ System Error</h1>
+
+<p>
+
+ERROR CODE:
+
+LOVE_404
+
+</p>
+
+<p>
+
+My Heart Stops Responding Whenever You Smile ❤️
+
+</p>
+
+<button onclick="page5()">Fix Error</button>
+
+</div>
+
+<div id="page5" class="hidden">
+
+<h1>Quick Questions 😂</h1>
+
+<p>Would you like Unlimited WiFi?</p>
+
+<button onclick="wifi()">YES</button>
+
+<button onclick="wifi()">YES</button>
+
+</div>
+
+<div id="page6" class="hidden">
+
+<h1>Installing Relationship.exe</h1>
+
+<div class="progress" style="display:block">
+
+<div class="bar" id="install"></div>
+
+</div>
+
+<p id="installText"></p>
+
+</div>
+
+<div id="page7" class="hidden">
+
+<h1>❤️ FINAL QUESTION ❤️</h1>
+
+<p>
+
+Dear Beautiful,
+
+After Running Millions of Algorithms...
+
+I Found Only One Perfect Match.
+
+</p>
+
+<h2>
+
+Will You Be My Girlfriend?
+
+</h2>
+
+<br>
+
+<button onclick="yes()">YES ❤️</button>
+
+<button onclick="yes()">YES ❤️</button>
+
+</div>
+
+<div id="page8" class="hidden">
+
+<h1>🎉 SUCCESS 🎉</h1>
+
+<h2>
+
+Status Code : 200 OK
+
+</h2>
+
+<br>
+
+<h2>
+
+Relationship Connected Successfully ❤️
+
+</h2>
+
+<br>
+
+<p>
+
+Congratulations!!
+
+You Have Successfully Installed
+
+Relationship.exe
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const pages=document.querySelectorAll(".container>div");
+
+function show(id){
+
+pages.forEach(p=>p.classList.add("hidden"));
+
+document.getElementById(id).classList.remove("hidden");
+
+}
+
+function page2(){
+
+show("page2");
+
+}
+
+function wrong(){
+
+alert("ERROR 404\nRobots cannot proceed 😂");
+
+}
+
+function page3(){
+
+show("page3");
+
+document.getElementById("progress").style.display="block";
+
+let width=0;
+
+let bar=document.getElementById("bar");
+
+let txt=document.getElementById("status");
+
+let arr=[
+
+"Checking Smile ✔",
+
+"Checking Kindness ✔",
+
+"Checking Beauty ✔",
+
+"Checking Heart ✔",
+
+"Perfect Match ❤️"
+
+];
+
+let i=0;
+
+let inter=setInterval(()=>{
+
+width+=2;
+
+bar.style.width=width+"%";
+
+if(width%20==0 && i<arr.length){
+
+txt.innerHTML=arr[i++];
+
+}
+
+if(width>=100){
+
+clearInterval(inter);
+
+setTimeout(()=>show("page4"),800);
+
+}
+
+},60);
+
+}
+
+function page5(){
+
+show("page5");
+
+}
+
+function wifi(){
+
+show("page6");
+
+let w=0;
+
+let bar=document.getElementById("install");
+
+let txt=document.getElementById("installText");
+
+let inter=setInterval(()=>{
+
+w++;
+
+bar.style.width=w+"%";
+
+txt.innerHTML=w+"%";
+
+if(w>=100){
+
+clearInterval(inter);
+
+setTimeout(()=>show("page7"),500);
+
+}
+
+},40);
+
+}
+
+function yes(){
+
+show("page8");
+
+confetti();
+
+}
+
+function confetti(){
+
+for(let i=0;i<200;i++){
+
+let c=document.createElement("div");
+
+c.innerHTML="❤️";
+
+c.style.position="fixed";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.top="-20px";
+
+c.style.fontSize=(20+Math.random()*20)+"px";
+
+c.style.transition="4s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+
+c.style.top="110vh";
+
+},100);
+
+setTimeout(()=>{
+
+c.remove();
+
+},5000);
+
+}
+
+}
+
+const canvas=document.getElementById("matrix");
+
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+
+canvas.height=window.innerHeight;
+
+const letters="01LOVE";
+
+const fontSize=16;
+
+const columns=canvas.width/fontSize;
+
+const drops=[];
+
+for(let x=0;x<columns;x++) drops[x]=1;
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,.05)";
+
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#00ff7f";
+
+ctx.font=fontSize+"px monospace";
+
+for(let i=0;i<drops.length;i++){
+
+const text=letters[Math.floor(Math.random()*letters.length)];
+
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+if(drops[i]*fontSize>canvas.height&&Math.random()>0.975)drops[i]=0;
+
+drops[i]++;
+
+}
+
+}
+
+setInterval(draw,35);
+
+</script>
+
+</body>
+</html>
